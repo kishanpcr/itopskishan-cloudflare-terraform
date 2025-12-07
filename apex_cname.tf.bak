@@ -1,0 +1,12 @@
+data "cloudflare_zone" "main" {
+  name = "itopskishan.com"
+}
+
+resource "cloudflare_record" "apex_to_www" {
+  zone_id = data.cloudflare_zone.main.id
+  name    = "@"
+  type    = "CNAME"
+  value   = "www.itopskishan.com"
+  proxied = true
+  ttl     = 1                 # 1 = Auto
+}
